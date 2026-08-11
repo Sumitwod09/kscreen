@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Monitor, ArrowRight, ShieldCheck, Clock, RefreshCw, Key, Wifi } from 'lucide-react';
+import { Copy, Check, Monitor, ArrowRight, ShieldCheck, Clock, RefreshCw, Key, Wifi, Globe } from 'lucide-react';
 import { SessionHistory } from '../types';
 
 interface LauncherProps {
@@ -12,6 +12,8 @@ interface LauncherProps {
   recentSessions: SessionHistory[];
   statusMessage?: string;
   isConnecting: boolean;
+  signalingUrl?: string;
+  onUpdateSignalingUrl?: (url: string) => void;
 }
 
 export const Launcher: React.FC<LauncherProps> = ({
@@ -24,6 +26,8 @@ export const Launcher: React.FC<LauncherProps> = ({
   recentSessions,
   statusMessage,
   isConnecting,
+  signalingUrl = 'ws://localhost:8080',
+  onUpdateSignalingUrl,
 }) => {
   const [targetId, setTargetId] = useState('');
   const [targetPasscode, setTargetPasscode] = useState('');
@@ -62,7 +66,7 @@ export const Launcher: React.FC<LauncherProps> = ({
 
   return (
     <div className="launcher-container">
-      {/* Left Column: Your Address ID Card */}
+      {/* Left Column: Your Address Card */}
       <div className="glass-card" style={{ padding: '1.75rem' }}>
         <div className="card-header">
           <div className="card-title">
@@ -76,7 +80,7 @@ export const Launcher: React.FC<LauncherProps> = ({
         </div>
 
         <div className="address-card-body">
-          {/* 9-Digit Peer ID Field */}
+          {/* Address ID */}
           <div>
             <div className="address-label">Your Address ID</div>
             <div className="address-field">
@@ -92,7 +96,7 @@ export const Launcher: React.FC<LauncherProps> = ({
             </div>
           </div>
 
-          {/* Dynamic Passcode Field */}
+          {/* Passcode */}
           <div>
             <div className="address-label">Dynamic Session Passcode</div>
             <div className="passcode-field">
@@ -194,7 +198,7 @@ export const Launcher: React.FC<LauncherProps> = ({
 
         {statusMessage && (
           <div style={{
-            padding: '0.75rem 1rem',
+            padding: '0.85rem 1rem',
             borderRadius: 'var(--radius-md)',
             background: 'rgba(239, 68, 68, 0.15)',
             border: '1px solid rgba(239, 68, 68, 0.3)',
@@ -202,7 +206,27 @@ export const Launcher: React.FC<LauncherProps> = ({
             fontSize: '0.85rem',
             marginBottom: '1.5rem'
           }}>
-            {statusMessage}
+            <div style={{ fontWeight: 600, marginBottom: '0.3rem' }}>{statusMessage}</div>
+            {statusMessage.toLowerCase().includes('signaling') && onUpdateSignalingUrl && (
+              <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem' }}
+                  onClick={() => onUpdateSignalingUrl('ws://localhost:8080')}
+                >
+                  Switch to Localhost (ws://localhost:8080)
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem' }}
+                  onClick={() => onUpdateSignalingUrl('wss://light-cups-run.loca.lt?bypass-tunnel-reminder=1')}
+                >
+                  Switch to Localtunnel
+                </button>
+              </div>
+            )}
           </div>
         )}
 
