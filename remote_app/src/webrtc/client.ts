@@ -23,7 +23,7 @@ export class WebRTCClient {
   private fpsInterval: number | null = null;
 
   constructor(
-    private signalingUrl: string = 'ws://localhost:8080',
+    private signalingUrl: string = 'wss://light-cups-run.loca.lt',
     private events: WebRTCClientEvents
   ) {}
 

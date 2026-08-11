@@ -43,7 +43,7 @@ export const App: React.FC = () => {
 
   // Initialize WebRTC client on app load
   useEffect(() => {
-    const client = new WebRTCClient('ws://localhost:8080', {
+    const client = new WebRTCClient('wss://light-cups-run.loca.lt', {
       onStatusChange: (status, error) => {
         setConnectionStatus(status);
         if (error) setStatusMessage(error);
