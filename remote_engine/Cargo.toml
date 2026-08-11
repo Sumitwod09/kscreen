@@ -1,0 +1,49 @@
+[package]
+name = "remote_engine"
+version = "0.1.0"
+edition = "2021"
+description = "Host-daemon core: screen capture + input injection engine for KScreen remote desktop app."
+
+[lib]
+name = "remote_engine"
+crate-type = ["lib"]
+
+[[bin]]
+name = "remote_engine"
+path = "src/main.rs"
+
+
+[dependencies]
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+
+
+# --- Windows: DXGI Desktop Duplication + SendInput ---
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D",
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+
+# --- Linux: X11 capture + uinput injection ---
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["allow-unsafe-code"] }
+input-linux = "0.7"
+
+# --- macOS: ScreenCaptureKit + CGEvent ---
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = "0.23"
+core-foundation = "0.9"
+objc2 = "0.5"
+
+[dev-dependencies]
+approx = "0.5"

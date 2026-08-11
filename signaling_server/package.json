@@ -1,0 +1,13 @@
+{
+  "name": "signaling_server",
+  "version": "1.0.0",
+  "description": "WebSocket Signaling Server for Remote Desktop 9-digit Peer ID registration and WebRTC SDP/ICE exchange",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
